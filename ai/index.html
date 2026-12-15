@@ -14,8 +14,8 @@
 <style>
 :root{--bg:#faf7f2;--panel:#ffffff;--line:#e7e1d6;--ink:#1c1917;--mute:#57534e;--gold:#c2410c;--gold2:#ea580c;--ok:#15803d;--no:#b91c1c}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.85;font-size:19px;
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.85;font-size:19px;
 background-image:radial-gradient(900px 500px at 8% -5%,rgba(234,88,12,.06),transparent 60%),radial-gradient(800px 500px at 100% 20%,rgba(217,119,6,.06),transparent 60%)}
 .wrap{max-width:880px;margin:0 auto;padding:0 22px}
 .bar{padding:14px 0;border-bottom:1px solid var(--line);background:rgba(255,255,255,.72);backdrop-filter:blur(8px);font-weight:800;color:var(--ink);letter-spacing:.04em}
@@ -70,7 +70,28 @@ figcaption{font-size:15px;color:var(--mute);margin-top:8px}
 .sample-badge{background:rgba(21,128,61,.10);color:var(--ok);border:1px solid rgba(21,128,61,.30);font-size:13px;font-weight:700;padding:3px 12px;border-radius:99px}
 .sample-copy{background:#f5f1e8;border:1px solid var(--line);border-radius:12px;padding:18px 20px;font-size:16.5px;line-height:1.8;color:var(--ink);white-space:pre-line}
 .cards-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 8px}
-.cards-strip img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);box-shadow:0 8px 22px rgba(28,25,23,.08)}
+.cards-strip-3{grid-template-columns:repeat(3,1fr);margin:18px 0 10px}
+.cards-strip img,.carousel-track img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);box-shadow:0 8px 22px rgba(28,25,23,.08)}
+.carousel-box{position:relative;margin:18px 0 10px}
+.carousel-viewport{overflow:hidden;border-radius:12px}
+.carousel-track{display:flex;gap:14px;transition:transform .32s ease;will-change:transform}
+.carousel-slide{flex:0 0 calc((100% - 28px) / 3);min-width:0}
+.carousel-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.94);color:var(--ink);font-size:22px;font-weight:800;line-height:36px;text-align:center;cursor:pointer;box-shadow:0 6px 18px rgba(28,25,23,.14)}
+.carousel-btn:hover{background:var(--gold2);color:#fff;border-color:var(--gold2)}
+.carousel-prev{left:-12px}
+.carousel-next{right:-12px}
+.carousel-dots{display:flex;justify-content:center;gap:8px;margin:12px 0 6px}
+.carousel-dot{width:8px;height:8px;border-radius:50%;border:none;background:#d6cfc2;padding:0;cursor:pointer;transition:all .2s}
+.carousel-dot.active{width:22px;border-radius:99px;background:var(--gold2)}
+.sample-details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:16px;box-shadow:0 4px 14px rgba(28,25,23,.04)}
+.sample-details summary{cursor:pointer;font-weight:800;font-size:17px;color:var(--gold);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sample-details summary::-webkit-details-marker{display:none}
+.sample-details[open] summary{margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.cmp-situations{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 18px}
+.cmp-sit{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:16px;line-height:1.65;box-shadow:0 4px 14px rgba(28,25,23,.04)}
+.cmp-sit b{display:block;margin-bottom:4px;font-size:16.5px;color:var(--ink)}
+.cmp-sit.is-engine{background:#fffaf3;border-color:rgba(234,88,12,.35)}
+.cmp-sit.is-engine b{color:var(--gold)}
 .bonus-card{background:linear-gradient(135deg,#fff7ed,#fef3c7);border:1.5px solid rgba(234,88,12,.45);border-radius:16px;padding:20px 22px;margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 6px 20px rgba(234,88,12,.08)}
 .bonus-tag{display:inline-block;background:var(--gold2);color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:6px;margin-bottom:6px}
 .code-pill{display:inline-block;background:#fff7ed;border:1px dashed var(--gold2);color:var(--gold);font-weight:800;padding:2px 10px;border-radius:6px;letter-spacing:.06em}
@@ -111,7 +132,7 @@ figcaption{font-size:15px;color:var(--mute);margin-top:8px}
 .proof .tp-title{font-size:16.5px;font-weight:700;color:var(--ink);line-height:1.5}
 .proof .tp-meta{font-size:13.5px;color:var(--mute);display:flex;gap:12px;flex-wrap:wrap}
 .proof .tp img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block}
-.screens img,.cards-strip img,.pshots img,.pain li img,.arch div img,.tp img{cursor:zoom-in;transition:transform .15s ease}
+.screens img,.cards-strip img,.carousel-track img,.pshots img,.pain li img,.arch div img,.tp img{cursor:zoom-in;transition:transform .15s ease}
 .screens img:hover,.cards-strip img:hover,.pshots img:hover{transform:translateY(-2px)}
 .lightbox{position:fixed;inset:0;z-index:9999;background:rgba(15,15,15,.88);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
 .lightbox.open{display:flex}
@@ -120,12 +141,21 @@ figcaption{font-size:15px;color:var(--mute);margin-top:8px}
 .cta{text-align:center;padding:56px 0 40px}
 footer{padding:28px 0 56px;text-align:center;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 footer a{color:inherit}
+.deliver-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:28px 0 8px;box-shadow:0 6px 24px rgba(28,25,23,.05);text-align:center}
+.deliver-bar div{padding:6px 8px;border-right:1px solid var(--line)}
+.deliver-bar div:last-child{border-right:none}
+.deliver-bar b{display:block;font-size:17px;color:var(--gold);margin-bottom:2px}
+.deliver-bar span{font-size:14px;color:var(--mute);display:block}
 @media(max-width:640px){
-  .band,.proof .pband{grid-template-columns:1fr 1fr}
-  .band div:nth-child(2),.proof .pband div:nth-child(2){border-right:none}
-  .band div:nth-child(-n+2),.proof .pband div:nth-child(-n+2){border-bottom:1px solid var(--line)}
-  .flow,.groups,.two,.arch,.screens,.pain,.proof .top-posts{grid-template-columns:1fr}
+  .band,.proof .pband,.deliver-bar{grid-template-columns:1fr 1fr}
+  .band div:nth-child(2),.proof .pband div:nth-child(2),.deliver-bar div:nth-child(2){border-right:none}
+  .band div:nth-child(-n+2),.proof .pband div:nth-child(-n+2),.deliver-bar div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .flow,.groups,.two,.arch,.screens,.pain,.proof .top-posts,.cmp-situations{grid-template-columns:1fr}
   .cards-strip,.proof .pshots{grid-template-columns:1fr 1fr}
+  .cards-strip-3{grid-template-columns:repeat(3,1fr);gap:8px}
+  .carousel-slide{flex:0 0 78%}
+  .carousel-prev{left:4px}
+  .carousel-next{right:4px}
   .bonus-card{flex-direction:column;align-items:flex-start}
   .cmp-wrap{overflow-x:visible}
   .cmp{min-width:0}
@@ -135,7 +165,7 @@ footer a{color:inherit}
   .cmp tr:last-child{border-bottom:none}
   .cmp td{border-bottom:none;padding:8px 14px}
   .cmp td:first-child{font-size:16px;padding-bottom:2px;color:var(--gold)}
-  .cmp td:nth-child(2)::before{content:"直接問 AI（聊天視窗）";display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:4px}
+  .cmp td:nth-child(2)::before{content:"原本手動做法";display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:4px}
   .cmp td:nth-child(3)::before{content:"AI 內容生成引擎";display:block;font-size:12px;font-weight:800;color:var(--gold);margin-bottom:4px}
   .cmp td:nth-child(3){border-radius:10px;margin:4px 10px 6px;width:calc(100% - 20px)!important}
   body{font-size:16px}
@@ -144,113 +174,50 @@ footer a{color:inherit}
 </head>
 <body>
 
-<div class="bar"><div class="wrap" style="display:flex;align-items:center;gap:10px"><img src="img/logo.png" alt="One-Person System" style="width:32px;height:32px;border-radius:8px;display:block"><span>One-Person System ｜ AI 內容生成引擎 <span style="color:var(--mute);font-weight:600;font-size:15px">AI Content Engine</span></span></div></div>
+<div class="bar"><div class="wrap" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><img src="img/logo.png" alt="One-Person System" style="width:32px;height:32px;border-radius:8px;display:block"><span>One-Person System ｜ AI 內容生成引擎 <span style="color:var(--mute);font-weight:600;font-size:15px">AI Content Engine</span></span></div></div>
 
 <div class="wrap">
   <div class="hero">
     <span class="pill">上線週超早鳥特價中</span>
     <h1>免 AI 訂閱，不露臉，<br>也能<em>每天系統發文</em>，經營自媒體</h1>
-    <p class="lead">買斷一次，雙擊啟動。每天按一下，系統幫你找題目、產出文章與輪播圖卡，你審核後複製貼上就能發。</p>
+    <p class="lead">這不是課程、不是提示詞包，也不是代發服務，而是一套安裝在你電腦裡的小型圖文生產系統。買斷一次，雙擊啟動。</p>
     <a class="btn cta-link" href="#">搶上線週超早鳥特價</a>
-    <div class="fine">價格與截止時間以商品頁為準　|　Mac／Windows 都能用　|　買斷不訂閱</div>
+    <div class="fine">價格與截止時間以商品頁為準　|　Mac／Windows 都能用　|　首次使用需自行領取免費 Gemini 金鑰（附圖解）</div>
   </div>
 
-  <div class="band">
-    <div><b>2,887</b><span>Threads 追蹤者</span></div>
-    <div><b>290 萬+</b><span>帳號累積瀏覽</span></div>
-    <div><b>2.7 萬+</b><span>累積分享</span></div>
-    <div><b>7 項</b><span>交付內容</span></div>
+  <h2 style="text-align:center;color:var(--gold2);margin:28px 0 14px">每次發文，都走同一套流程</h2>
+  <div class="deliver-bar" style="margin-top:0">
+    <div><b>1 個題目 →</b><span>挑中想寫的來源</span></div>
+    <div><b>1 份長文母稿</b><span>完整觀點與步驟拆解</span></div>
+    <div><b>1 組輪播圖卡</b><span>1080×1350 PNG 直接發</span></div>
+    <div><b>Threads ＋ IG 文案</b><span>兩平台格式一次產齊</span></div>
   </div>
-  <p class="fine" style="text-align:center">追蹤者與累積瀏覽取自 Threads 帳號後台（2026/12/15），累積分享為逐篇加總（實際值可能略高）。這是帳號現況，不是購買後的保證結果。</p>
 </div>
 
 <section><div class="wrap">
-  <h2><small>THE PROBLEM</small>想經營自媒體，是不是常卡在這幾件事？</h2>
-  <ul class="pain">
-    <li><img src="img/pain-1.jpg" alt="不想露臉拍片" loading="lazy"><span>不想露臉、不想拍片剪片，下班後沒精力架設備上鏡頭。</span></li>
-    <li><img src="img/pain-2.jpg" alt="存滿素材卻寫不出" loading="lazy"><span>滑了一堆 YouTube 和文章、存了滿滿素材，打開空白頁面還是不知道要寫什麼。</span></li>
-    <li><img src="img/pain-3.jpg" alt="AI 味與月費訂閱疲乏" loading="lazy"><span>用 AI 幫寫總是滿滿「AI 味」，每次都要重新下指令、自己手動改半天，還要每個月繳 AI 訂閱費。</span></li>
-    <li><img src="img/pain-4.jpg" alt="半夜手動排圖卡耗時" loading="lazy"><span>好不容易寫完文案，還得開 Canva 一張一張排圖卡，發一篇文就吃掉兩小時。</span></li>
-  </ul>
-  <p><b>以上的坑我全踩過。</b><span class="mute">我自己的 Threads 全程不露臉，靠的不是靈感，是一套固定流程。我把它做成「AI 內容生成引擎」，每天在我自己的帳號實際跑。</span></p>
-</div></section>
-
-<section><div class="wrap">
-  <h2><small>SYSTEM ARCHITECTURE</small>為什麼不用訂閱 AI，也能寫出像真人的文章？</h2>
-  <p class="mute">這不是把提示詞包成按鈕，而是把「找題目、寫得像你、防出錯」拆成三層機制：</p>
-  <div class="arch">
-    <div><img src="img/layer-1.jpg" alt="高訊號來源雷達" loading="lazy"><small>LAYER 01</small><b>高訊號來源雷達</b><span>只抓你指定的 YouTube 頻道、RSS 與領域關鍵字，先依結構與熱度排序，不再從空白頁發呆。</span></div>
-    <div><img src="img/layer-2.jpg" alt="語氣與退件記憶庫" loading="lazy"><small>LAYER 02</small><b>語氣與退件記憶庫</b><span>載入你的真實背景與寫作習慣；每次不滿意退件的原因都會記進規則庫，下次寫稿自動避開。</span></div>
-    <div><img src="img/layer-3.jpg" alt="機械防呆與查證檢查" loading="lazy"><small>LAYER 03</small><b>機械防呆與查證檢查</b><span>出稿前自動檢查禁用詞與段落字數，並保存來源查證備註，供你發布前核對，守住真人感與內容底線。</span></div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <h2><small>VS. CHATGPT</small>這套系統，跟直接問 AI 寫文產圖差在哪？</h2>
-  <p class="mute">直接問 AI 每次都從零開始；AI 內容生成引擎幫你把找題、寫稿、排版檢查做成固定產線。</p>
-  <div class="cmp-wrap">
-    <table class="cmp">
-      <thead>
-        <tr>
-          <th>比較項目</th>
-          <th>直接問 AI（聊天視窗）</th>
-          <th>AI 內容生成引擎</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>1. 找題目</td>
-          <td><div class="cmp-row"><span class="cmp-mark cmp-no">✗</span><span><b>自己滑到眼花</b>：自己滑 YouTube、複製逐字稿貼進對話框，每天開空白視窗還是不知道寫什麼。</span></div></td>
-          <td><div class="cmp-row"><span class="cmp-mark cmp-ok">✓</span><span><b>雷達自動篩好</b>：先綁定你喜歡的頻道、RSS 與領域關鍵字，每天按一下就依熱度與結構排好選題。</span></div></td>
-        </tr>
-        <tr>
-          <td>2. 產圖卡</td>
-          <td><div class="cmp-row"><span class="cmp-mark cmp-no">✗</span><span><b>免費生圖有張數限制</b>：聊天 AI 免費版產圖有張數上限，想每天發 3～4 篇多張輪播通常得升級付費，且每張排版仍容易跳動。</span></div></td>
-          <td><div class="cmp-row"><span class="cmp-mark cmp-ok">✓</span><span><b>本機模板無限出圖卡</b>：用固定 HTML 模板在本機渲染 1080×1350 PNG 輪播圖卡（經典／雜誌風可切換），不耗生圖額度、版型穩定一致。</span></div></td>
-        </tr>
-        <tr>
-          <td>3. 寫作記憶</td>
-          <td><div class="cmp-row"><span class="cmp-mark cmp-no">✗</span><span><b>每次重貼指令</b>：每次開新對話就忘記你的語氣與禁忌，昨天剛講別寫「總而言之」，今天又冒出來。</span></div></td>
-          <td><div class="cmp-row"><span class="cmp-mark cmp-ok">✓</span><span><b>退件原因會記下來</b>：自動載入你的語氣設定與偏好規則庫，退件時寫的原因會存下來，下次寫稿自動避開。</span></div></td>
-        </tr>
-        <tr>
-          <td>4. 品質把關</td>
-          <td><div class="cmp-row"><span class="cmp-mark cmp-no">✗</span><span><b>靠人眼從頭抓錯</b>：寫完常出現 AI 腔、破折號，或標題寫 6 步內文只寫 4 步。</span></div></td>
-          <td><div class="cmp-row"><span class="cmp-mark cmp-ok">✓</span><span><b>程式先做機械檢查</b>：出稿前自動檢查禁用詞、破折號、字數上限與步驟數量對齊，並把來源查證備註分開存好讓你核對。</span></div></td>
-        </tr>
-        <tr>
-          <td>5. 成本</td>
-          <td><div class="cmp-row"><span class="cmp-mark cmp-no">✗</span><span><b>每月約 $20 美金月費</b>：想穩定寫長文與拆解，通常得每月綁定付費 AI 訂閱。</span></div></td>
-          <td><div class="cmp-row"><span class="cmp-mark cmp-ok">✓</span><span><b>免訂閱（買斷）</b>：買斷後預設走 Google 免費 Gemini 額度，不用每月再額外付 AI 月費。</span></div></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <h2><small>HOW IT WORKS</small>每天四步，你只做判斷</h2>
-  <div class="flow">
-    <div><i>1</i><b>每天按一下</b><span>搜集你指定的 YouTube 頻道、部落格／電子報與關鍵字，列成選題板。</span></div>
-    <div><i>2</i><b>挑一個題目</b><span>產出長文母稿、標題選項、Threads 與 IG 文案，加 1080×1350 輪播圖卡。</span></div>
-    <div><i>3</i><b>你審核</b><span>內建機械檢查：禁用詞、格式、字數、查證紀錄。退件原因會被記下。</span></div>
-    <div><i>4</i><b>複製貼上發文</b><span>實際發布由你自己按下，內容對不對由你把關。</span></div>
-  </div>
-  <div class="screens">
-    <figure>
-      <img src="img/console-topics.jpg" alt="今日選題板畫面" loading="lazy">
-      <figcaption>① 今日選題板（範例）：依熱度、結構與你的領域詞排序，附兩個寫作方向。</figcaption>
-    </figure>
-    <figure>
-      <img src="img/console-review.jpg" alt="審核頁與輪播圖卡預覽" loading="lazy">
-      <figcaption>② 審核頁（範例）：顯示機械檢查結果與圖卡預覽，可一鍵切換兩種風格。</figcaption>
-    </figure>
-  </div>
-  <div class="sample-box">
-    <div class="sample-head">
-      <b style="font-size:18px;color:var(--gold)">📄 系統實際產出文章範例（可直接複製貼上發文）</b>
-      <span class="sample-badge">✓ 機械檢查通過・無 AI 禁用詞</span>
+  <h2><small>REAL OUTPUT</small>同一個題目，系統直接產出這套文章與圖卡</h2>
+  <p class="mute">選好題目後一次產出整組 1080×1350 輪播圖卡與可複製貼上的文案（可左右滑動循環預覽整組 6 張）：</p>
+  <div class="carousel-box" id="output-carousel">
+    <button class="carousel-btn carousel-prev" type="button" aria-label="上一張">‹</button>
+    <div class="carousel-viewport">
+      <div class="carousel-track">
+        <div class="carousel-slide"><img src="img/classic-1.png" alt="預設經典步驟風圖卡 1/6（封面）" loading="lazy"></div>
+        <div class="carousel-slide"><img src="img/classic-2.png" alt="預設經典步驟風圖卡 2/6（步驟一）" loading="lazy"></div>
+        <div class="carousel-slide"><img src="img/classic-3.png" alt="預設經典步驟風圖卡 3/6（步驟二）" loading="lazy"></div>
+        <div class="carousel-slide"><img src="img/classic-4.png" alt="預設經典步驟風圖卡 4/6（步驟三）" loading="lazy"></div>
+        <div class="carousel-slide"><img src="img/classic-5.png" alt="預設經典步驟風圖卡 5/6（步驟四）" loading="lazy"></div>
+        <div class="carousel-slide"><img src="img/classic-6.png" alt="預設經典步驟風圖卡 6/6（結尾）" loading="lazy"></div>
+      </div>
     </div>
+    <button class="carousel-btn carousel-next" type="button" aria-label="下一張">›</button>
+    <div class="carousel-dots"></div>
+  </div>
+  <p class="fine" style="text-align:center">上方為系統預設「經典步驟風」實際產出的整組 6 張輪播圖卡（1080×1350 PNG，點擊可放大）。</p>
+  <details class="sample-details">
+    <summary>
+      <span>📄 點擊展開同題產出的 Threads 範例文（可複製貼上）</span>
+      <span class="sample-badge">✓ 機械檢查通過・無 AI 禁用詞</span>
+    </summary>
     <div class="sample-copy">【Dan Koe：不露臉也能日更的內容系統】
 
 很多人經營自媒體會卡在「要露臉拍片」
@@ -277,21 +244,107 @@ Dan Koe 的做法是：先把文字母稿寫出來，影片與圖卡都只是後
 一次產出兩種平台素材
 
 你現在找題目是靠靈感，還是靠一份固定清單？留言告訴我。</div>
-    <div class="fine" style="margin-top:10px">※ 範例主題取自 Dan Koe 公開影片之結構拆解，僅示範系統產出格式與排版。</div>
+  </details>
+  <div class="fine" style="margin-top:10px;color:var(--ink)"><b>※ 來源註記：</b>本範例圖卡與文章主題取自 Dan Koe 公開影片之結構拆解，僅示範本系統實際產出格式與排版，非本人原創方法論。</div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><small>HOW IT WORKS</small>實際操作：每天四步，你只做判斷</h2>
+  <div class="flow">
+    <div><i>1</i><b>每天按一下</b><span>搜集你指定的 YouTube 頻道、部落格／電子報與關鍵字，列成選題板。</span></div>
+    <div><i>2</i><b>挑一個題目</b><span>產出長文母稿、標題選項、Threads 與 IG 文案，加 1080×1350 輪播圖卡。</span></div>
+    <div><i>3</i><b>你審核</b><span>內建機械檢查：禁用詞、格式、字數。退件原因會被記下。</span></div>
+    <div><i>4</i><b>複製貼上發文</b><span>實際發布由你自己按下，內容對不對由你把關。</span></div>
   </div>
-  <div class="cards-strip">
-    <img src="img/classic-1.png" alt="預設經典步驟風圖卡封面範例" loading="lazy">
-    <img src="img/classic-2.png" alt="預設經典步驟風圖卡步驟範例一" loading="lazy">
-    <img src="img/classic-3.png" alt="預設經典步驟風圖卡步驟範例二" loading="lazy">
-    <img src="img/classic-6.png" alt="預設經典步驟風圖卡結尾範例" loading="lazy">
+  <div class="screens">
+    <figure>
+      <img src="img/console-topics.jpg" alt="今日選題板畫面" loading="lazy">
+      <figcaption>① 今日選題板（範例）：依熱度、結構與你的領域詞排序，附兩個寫作方向。</figcaption>
+    </figure>
+    <figure>
+      <img src="img/console-review.jpg" alt="審核頁與輪播圖卡預覽" loading="lazy">
+      <figcaption>② 審核頁（範例）：顯示機械檢查結果與圖卡預覽，可一鍵切換兩種風格。</figcaption>
+    </figure>
   </div>
-  <p class="fine" style="text-align:center">上方為系統預設「經典步驟風」實際產出的 1080×1350 輪播圖卡（範例），不用開 Canva 排字即可直接發布。</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2><small>SYSTEM ARCHITECTURE</small>為什麼不用訂閱 AI，也能寫出像真人的文章？</h2>
+  <p class="mute">這不是把提示詞包成按鈕，而是把「找題目、寫得像你、防出錯」拆成三層機制：</p>
+  <div class="arch">
+    <div><img src="img/layer-1.jpg" alt="高訊號來源雷達" loading="lazy"><small>LAYER 01</small><b>高訊號來源雷達</b><span>只抓你指定的 YouTube 頻道、RSS 與領域關鍵字，先依結構與熱度排序，不再從空白頁發呆。</span></div>
+    <div><img src="img/layer-2.jpg" alt="語氣與退件記憶庫" loading="lazy"><small>LAYER 02</small><b>語氣與退件記憶庫</b><span>載入你的真實背景與寫作習慣；每次不滿意退件的原因都會記進規則庫，下次寫稿自動避開。</span></div>
+    <div><img src="img/layer-3.jpg" alt="機械防呆與查證檢查" loading="lazy"><small>LAYER 03</small><b>機械防呆與查證檢查</b><span>出稿前自動檢查禁用詞與段落字數，並保存來源查證備註，供你發布前核對，守住真人感與內容底線。</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><small>THE PROBLEM</small>如果不使用這套系統，原本做法常卡在這 4 件事</h2>
+  <ul class="pain">
+    <li><img src="img/pain-1.jpg" alt="不想露臉拍片" loading="lazy"><span>不想露臉、不想拍片剪片，下班後沒精力架設備上鏡頭。</span></li>
+    <li><img src="img/pain-2.jpg" alt="存滿素材卻寫不出" loading="lazy"><span>滑了一堆 YouTube 和文章、存了滿滿素材，打開空白頁面還是不知道要寫什麼。</span></li>
+    <li><img src="img/pain-3.jpg" alt="AI 味與月費訂閱疲乏" loading="lazy"><span>用 AI 幫寫總是滿滿「AI 味」，每次都要重新下指令、自己手動改半天，還要每個月繳 AI 訂閱費。</span></li>
+    <li><img src="img/pain-4.jpg" alt="半夜手動排圖卡耗時" loading="lazy"><span>好不容易寫完文案，還得另開軟體一張一張排圖卡，發一篇文就吃掉兩小時。</span></li>
+  </ul>
+  <p><b>以上的坑我全踩過。</b><span class="mute">我自己的 Threads 全程不露臉，靠的不是靈感，是一套固定流程。我把它做成「AI 內容生成引擎」，每天在我自己的帳號實際跑。</span></p>
+</div></section>
+
+<section><div class="wrap">
+  <h2><small>COMPARISON</small>什麼情況適合直接用聊天 AI，什麼情況適合這套系統？</h2>
+  <div class="cmp-situations">
+    <div class="cmp-sit">
+      <b>💬 直接用聊天 AI 比較方便的情境</b>
+      <span class="mute">偶爾寫一篇、想自由發想或來回改稿，直接開聊天視窗比較方便，也不用先在電腦安裝任何程式。</span>
+    </div>
+    <div class="cmp-sit is-engine">
+      <b>⚙️ AI 內容生成引擎比較省事的情境</b>
+      <span class="mute">固定做圖文、每次都要從來源選題、改寫雙平台文案、排整組輪播並審稿，這套系統會省事很多。</span>
+    </div>
+  </div>
+  <div class="cmp-wrap">
+    <table class="cmp">
+      <thead>
+        <tr>
+          <th>比較項目</th>
+          <th>原本手動做法（聊天 AI＋排卡）</th>
+          <th>AI 內容生成引擎</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1. 找題目</td>
+          <td><b>手動找題與整理</b>：自行到各頻道或網站看內容、貼進對話框，靈感與選題自由度高，適合偶爾寫一篇。</td>
+          <td><b>雷達自動列出候選</b>：先綁定你喜歡的頻道、RSS 與領域關鍵字，按一下就依熱度與結構排好選題。</td>
+        </tr>
+        <tr>
+          <td>2. 產圖卡</td>
+          <td><b>聊天產圖或另開設計軟體</b>：免費聊天 AI 生圖有張數限制，需要整組一致版型時通常要另開設計工具調整排版。</td>
+          <td><b>本機模板輸出 1080×1350 輪播圖卡，不消耗生圖額度</b>：用固定 HTML 模板渲染（經典／雜誌風可切換），版型一致。</td>
+        </tr>
+        <tr>
+          <td>3. 寫作偏好</td>
+          <td><b>對話內即時來回微調</b>：適合當下邊聊邊改方向，也能搭配聊天工具自己的記憶或專案設定使用。</td>
+          <td><b>退件原因寫入規則庫</b>：自動載入本機語氣與故事檔，每次審核退件寫下的原因會存下來，下次寫稿帶入避開。</td>
+        </tr>
+        <tr>
+          <td>4. 品質把關</td>
+          <td><b>人工自由編修</b>：完全照當下想法自由發揮，結構與字數不受固定規則限制。</td>
+          <td><b>程式先做機械檢查</b>：出稿前自動檢查禁用詞、破折號與字數區間檢查（500–1,150 字），並保存來源查證備註供你核對。</td>
+        </tr>
+        <tr>
+          <td>5. 使用門檻</td>
+          <td><b>免安裝即開即用</b>：打開網頁或 App 就能聊，免費方案也都能直接開始試用。</td>
+          <td><b>買斷本機安裝＋免費金鑰</b>：首次需在自己電腦設定並領取免費 Gemini 金鑰（附圖解），預設路線不用月費。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </div></section>
 
 <section class="proof"><div class="wrap">
-  <h2><small>REAL PROOF</small>靠的不是靈感，是系統：選對題材就能穩定重複</h2>
-  <p class="lead" style="text-align:left;margin:0 0 8px"><b>系統讓產出可以重複，不用等哪天有感覺。</b></p>
-  <p class="mute" style="margin:0 0 6px">以下幾篇都是這套系統前身產出、在我自己不露臉的 Threads 帳號發布的真實紀錄。只要選對痛點題材，單篇就能穩定跑到數千到破萬瀏覽：</p>
+  <h2><small>REAL PROOF</small>系統前身的實際發布紀錄</h2>
+  <p class="lead" style="text-align:left;margin:0 0 8px"><b>靠的不是靈感，是系統：讓產出可以重複，不用等哪天有感覺。</b></p>
+  <p class="mute" style="margin:0 0 6px">以下貼文為這套系統前身（短文候選流程）產出，在我自己不露臉的 Threads 帳號發布的已發生紀錄（系統產稿，我審核後發布）：</p>
 
   <div class="top-posts">
     <div class="tp">
@@ -399,11 +452,20 @@ Dan Koe 的做法是：先把文字母稿寫出來，影片與圖卡都只是後
       <h3 style="margin:0 0 4px;font-size:18px;color:var(--gold)">雜誌情報風圖卡模版（1080×1350）</h3>
       <div class="mute" style="font-size:15px">除了經典步驟風外，審核頁可隨時切換雜誌風版型，不用另外購買或自己排版。</div>
     </div>
-    <div class="cards-strip" style="margin:8px 0 0">
-      <img src="img/card-1.png" alt="加送雜誌風圖卡封面範例" loading="lazy">
-      <img src="img/card-2.png" alt="加送雜誌風圖卡步驟範例一" loading="lazy">
-      <img src="img/card-3.png" alt="加送雜誌風圖卡步驟範例二" loading="lazy">
-      <img src="img/card-6.png" alt="加送雜誌風圖卡結尾範例" loading="lazy">
+    <div class="carousel-box" id="bonus-carousel" style="margin:8px 0 0">
+      <button class="carousel-btn carousel-prev" type="button" aria-label="上一張">‹</button>
+      <div class="carousel-viewport">
+        <div class="carousel-track">
+          <div class="carousel-slide"><img src="img/card-1.png" alt="加送雜誌風圖卡 1/6（封面）" loading="lazy"></div>
+          <div class="carousel-slide"><img src="img/card-2.png" alt="加送雜誌風圖卡 2/6（步驟一）" loading="lazy"></div>
+          <div class="carousel-slide"><img src="img/card-3.png" alt="加送雜誌風圖卡 3/6（步驟二）" loading="lazy"></div>
+          <div class="carousel-slide"><img src="img/card-4.png" alt="加送雜誌風圖卡 4/6（步驟三）" loading="lazy"></div>
+          <div class="carousel-slide"><img src="img/card-5.png" alt="加送雜誌風圖卡 5/6（步驟四）" loading="lazy"></div>
+          <div class="carousel-slide"><img src="img/card-6.png" alt="加送雜誌風圖卡 6/6（結尾）" loading="lazy"></div>
+        </div>
+      </div>
+      <button class="carousel-btn carousel-next" type="button" aria-label="下一張">›</button>
+      <div class="carousel-dots"></div>
     </div>
   </div>
 </div></section>
@@ -440,6 +502,13 @@ Dan Koe 的做法是：先把文字母稿寫出來，影片與圖卡都只是後
     <p class="mute">正因為不想再靠砸錢買流量、不會寫程式、也不想露臉拍片，才把做營運與帶品牌的SOP思維，一步步做成這套雙擊就能跑的「AI 內容生成引擎」。現在我每天不露臉經營 Threads，用的就是這一套。</p>
     <p class="fine" style="margin-bottom:0"><a href="https://one-person-system.beehiiv.com/subscribe" style="color:var(--gold)">訂閱我的電子報《一人工作系統》</a></p>
   </div>
+  <div class="band" style="margin-top:20px">
+    <div><b>2,887</b><span>Threads 追蹤者</span></div>
+    <div><b>290 萬+</b><span>帳號累積瀏覽</span></div>
+    <div><b>2.7 萬+</b><span>累積分享</span></div>
+    <div><b>7 項</b><span>交付內容</span></div>
+  </div>
+  <p class="fine" style="text-align:center">追蹤者與累積瀏覽取自 Threads 帳號後台（2026/12/15），累積分享為逐篇加總（實際值可能略高）。這是帳號現況，不是購買後的保證結果。</p>
 </div></section>
 
 <section><div class="wrap">
@@ -481,7 +550,7 @@ Dan Koe 的做法是：先把文字母稿寫出來，影片與圖卡都只是後
 
   var lb = document.getElementById("lightbox");
   var lbImg = document.getElementById("lightbox-img");
-  document.querySelectorAll(".screens img, .cards-strip img, .pshots img, .pain li img, .arch div img, .tp img").forEach(function (img) {
+  document.querySelectorAll(".screens img, .cards-strip img, .carousel-track img, .pshots img, .pain li img, .arch div img, .tp img").forEach(function (img) {
     img.addEventListener("click", function () {
       lbImg.src = img.src;
       lbImg.alt = img.alt || "";
@@ -490,6 +559,51 @@ Dan Koe 的做法是：先把文字母稿寫出來，影片與圖卡都只是後
   });
   lb.addEventListener("click", function () { lb.classList.remove("open"); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") lb.classList.remove("open"); });
+
+  document.querySelectorAll(".carousel-box").forEach(function (cBox) {
+    var track = cBox.querySelector(".carousel-track");
+    var slides = cBox.querySelectorAll(".carousel-slide");
+    var dotsBox = cBox.querySelector(".carousel-dots");
+    var idx = 0;
+    function visibleCount() { return window.innerWidth <= 640 ? 1 : 3; }
+    function maxIdx() { return Math.max(0, slides.length - visibleCount()); }
+    function buildDots() {
+      dotsBox.innerHTML = "";
+      var total = maxIdx() + 1;
+      for (var i = 0; i < total; i++) {
+        (function (n) {
+          var d = document.createElement("button");
+          d.type = "button";
+          d.className = "carousel-dot" + (n === idx ? " active" : "");
+          d.setAttribute("aria-label", "第 " + (n + 1) + " 組");
+          d.addEventListener("click", function () { go(n); });
+          dotsBox.appendChild(d);
+        })(i);
+      }
+    }
+    function go(next) {
+      var m = maxIdx();
+      if (next > m) idx = 0;
+      else if (next < 0) idx = m;
+      else idx = next;
+      var step = slides[0].getBoundingClientRect().width + 14;
+      track.style.transform = "translateX(-" + (idx * step) + "px)";
+      dotsBox.querySelectorAll(".carousel-dot").forEach(function (d, i) {
+        d.classList.toggle("active", i === idx);
+      });
+    }
+    cBox.querySelector(".carousel-prev").addEventListener("click", function () { go(idx - 1); });
+    cBox.querySelector(".carousel-next").addEventListener("click", function () { go(idx + 1); });
+    var startX = 0;
+    track.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener("touchend", function (e) {
+      var dx = e.changedTouches[0].clientX - startX;
+      if (dx < -40) go(idx + 1);
+      else if (dx > 40) go(idx - 1);
+    }, { passive: true });
+    window.addEventListener("resize", function () { buildDots(); go(Math.min(idx, maxIdx())); });
+    buildDots();
+  });
 })();
 </script>
 </body>
