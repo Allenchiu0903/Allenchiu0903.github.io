@@ -146,16 +146,25 @@ footer a{color:inherit}
 .deliver-bar div:last-child{border-right:none}
 .deliver-bar b{display:block;font-size:17px;color:var(--gold);margin-bottom:2px}
 .deliver-bar span{font-size:14px;color:var(--mute);display:block}
+.m-br{display:none}
 @media(max-width:640px){
+  .m-br{display:inline}
+  h1{font-size:clamp(24px,6.5vw,30px);line-height:1.4}
+  .bar{font-size:14.5px}
+  .bar-en{display:block;font-size:12.5px!important;margin-top:1px}
   .band,.proof .pband,.deliver-bar{grid-template-columns:1fr 1fr}
   .band div:nth-child(2),.proof .pband div:nth-child(2),.deliver-bar div:nth-child(2){border-right:none}
   .band div:nth-child(-n+2),.proof .pband div:nth-child(-n+2),.deliver-bar div:nth-child(-n+2){border-bottom:1px solid var(--line)}
   .flow,.groups,.two,.arch,.screens,.pain,.proof .top-posts,.cmp-situations{grid-template-columns:1fr}
   .cards-strip,.proof .pshots{grid-template-columns:1fr 1fr}
   .cards-strip-3{grid-template-columns:repeat(3,1fr);gap:8px}
-  .carousel-slide{flex:0 0 78%}
-  .carousel-prev{left:4px}
-  .carousel-next{right:4px}
+  .deliver-bar{padding:12px 10px;gap:6px}
+  .deliver-bar div{padding:8px 6px}
+  .deliver-bar b{font-size:15px}
+  .deliver-bar span{font-size:13px;line-height:1.45}
+  .carousel-slide{flex:0 0 82%}
+  .carousel-prev{left:6px;width:32px;height:32px;font-size:18px;line-height:30px;opacity:.92}
+  .carousel-next{right:6px;width:32px;height:32px;font-size:18px;line-height:30px;opacity:.92}
   .bonus-card{flex-direction:column;align-items:flex-start}
   .cmp-wrap{overflow-x:visible}
   .cmp{min-width:0}
@@ -174,12 +183,12 @@ footer a{color:inherit}
 </head>
 <body>
 
-<div class="bar"><div class="wrap" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><img src="img/logo.png" alt="One-Person System" style="width:32px;height:32px;border-radius:8px;display:block"><span>One-Person System ｜ AI 內容生成引擎 <span style="color:var(--mute);font-weight:600;font-size:15px">AI Content Engine</span></span></div></div>
+<div class="bar"><div class="wrap" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><img src="img/logo.png" alt="One-Person System" style="width:32px;height:32px;border-radius:8px;display:block"><span>One-Person System ｜ AI 內容生成引擎 <span class="bar-en" style="color:var(--mute);font-weight:600;font-size:15px">AI Content Engine</span></span></div></div>
 
 <div class="wrap">
   <div class="hero">
     <span class="pill">上線週超早鳥特價中</span>
-    <h1>免 AI 訂閱，不露臉，<br>也能<em>每天系統發文</em>，經營自媒體</h1>
+    <h1>免 AI 訂閱，不露臉，<br>也能<em>每天系統發文</em>，<br class="m-br">經營自媒體</h1>
     <p class="lead">這不是課程、不是提示詞包，也不是代發服務，而是一套安裝在你電腦裡的小型圖文生產系統。買斷一次，雙擊啟動。</p>
     <a class="btn cta-link" href="#">搶上線週超早鳥特價</a>
     <div class="fine">價格與截止時間以商品頁為準　|　Mac／Windows 都能用　|　首次使用需自行領取免費 Gemini 金鑰（附圖解）</div>
@@ -188,9 +197,9 @@ footer a{color:inherit}
   <h2 style="text-align:center;color:var(--gold2);margin:28px 0 14px">每次發文，都走同一套流程</h2>
   <div class="deliver-bar" style="margin-top:0">
     <div><b>1 個題目 →</b><span>挑中想寫的來源</span></div>
-    <div><b>1 份長文母稿</b><span>完整觀點與步驟拆解</span></div>
-    <div><b>1 組輪播圖卡</b><span>1080×1350 PNG 直接發</span></div>
-    <div><b>Threads ＋ IG 文案</b><span>兩平台格式一次產齊</span></div>
+    <div><b>1 份長文母稿</b><span>完整觀點與步驟</span></div>
+    <div><b>1 組輪播圖卡</b><span>1080×1350 直接發</span></div>
+    <div><b>Threads＋IG 文案</b><span>兩平台一次產齊</span></div>
   </div>
 </div>
 
@@ -254,7 +263,7 @@ Dan Koe 的做法是：先把文字母稿寫出來，影片與圖卡都只是後
     <div><i>1</i><b>每天按一下</b><span>搜集你指定的 YouTube 頻道、部落格／電子報與關鍵字，列成選題板。</span></div>
     <div><i>2</i><b>挑一個題目</b><span>產出長文母稿、標題選項、Threads 與 IG 文案，加 1080×1350 輪播圖卡。</span></div>
     <div><i>3</i><b>你審核</b><span>內建機械檢查：禁用詞、格式、字數。退件原因會被記下。</span></div>
-    <div><i>4</i><b>複製貼上發文</b><span>實際發布由你自己按下，內容對不對由你把關。</span></div>
+    <div><i>4</i><b>複製貼上發文</b><span>實際發布由你自己按下，內容由你決定。</span></div>
   </div>
   <div class="screens">
     <figure>
