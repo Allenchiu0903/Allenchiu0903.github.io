@@ -7,20 +7,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 內容生成引擎（AI Content Engine）｜免 AI 訂閱，不露臉，也能每天系統發文，經營自媒體</title>
 <link rel="icon" type="image/png" href="img/logo.png">
-<meta name="description" content="不用拍片，不用露臉。內建免費 Gemini 額度，買斷一次，雙擊就能啟動你的自媒體產線。">
+<meta name="description" content="不用拍片，不用露臉。從找題、產圖文到審稿管理，一次買斷，雙擊就能啟動你的自媒體產線。">
 <meta property="og:title" content="免 AI 訂閱，不露臉，也能每天系統發文，經營自媒體">
 <meta property="og:description" content="AI 內容生成引擎（AI Content Engine）：買斷一次，雙擊啟動。">
 <meta property="og:image" content="img/console-review.jpg">
 <style>
 :root{--bg:#faf7f2;--panel:#ffffff;--line:#e7e1d6;--ink:#1c1917;--mute:#57534e;--gold:#c2410c;--gold2:#ea580c;--ok:#15803d;--no:#b91c1c}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:hidden}
-body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.85;font-size:19px;
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.85;font-size:19px;
 background-image:radial-gradient(900px 500px at 8% -5%,rgba(234,88,12,.06),transparent 60%),radial-gradient(800px 500px at 100% 20%,rgba(217,119,6,.06),transparent 60%)}
 .wrap{max-width:880px;margin:0 auto;padding:0 22px}
 .bar{padding:14px 0;border-bottom:1px solid var(--line);background:rgba(255,255,255,.72);backdrop-filter:blur(8px);font-weight:800;color:var(--ink);letter-spacing:.04em}
 .hero{text-align:center;padding:64px 0 36px}
 .pill{display:inline-block;background:rgba(234,88,12,.10);border:1px solid rgba(234,88,12,.35);color:var(--gold);border-radius:99px;padding:3px 16px;font-size:15px;font-weight:700;margin-bottom:22px}
+h1,h2,h3{text-wrap:balance}
+p,li,figcaption,.pband span,.deliver-bar span{text-wrap:pretty}
 h1{font-size:clamp(30px,6.4vw,48px);line-height:1.35;margin:0 0 18px;font-weight:800;color:var(--ink)}
 h1 em{font-style:normal;color:var(--gold2);text-decoration:underline;text-decoration-color:rgba(234,88,12,.28);text-underline-offset:8px;text-decoration-thickness:4px}
 .lead{color:var(--mute);font-size:20px;max-width:680px;margin:0 auto 30px}
@@ -94,7 +96,17 @@ figcaption{font-size:15px;color:var(--mute);margin-top:8px}
 .cmp-sit.is-engine b{color:var(--gold)}
 .bonus-card{background:linear-gradient(135deg,#fff7ed,#fef3c7);border:1.5px solid rgba(234,88,12,.45);border-radius:16px;padding:20px 22px;margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 6px 20px rgba(234,88,12,.08)}
 .bonus-tag{display:inline-block;background:var(--gold2);color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:6px;margin-bottom:6px}
-.code-pill{display:inline-block;background:#fff7ed;border:1px dashed var(--gold2);color:var(--gold);font-weight:800;padding:2px 10px;border-radius:6px;letter-spacing:.06em}
+.code-pill{display:inline-block;background:#fff7ed;border:1px dashed var(--gold2);color:var(--gold);font-weight:800;padding:2px 10px;border-radius:6px;letter-spacing:.06em;cursor:pointer;user-select:all;transition:background .15s ease,transform .12s ease}
+.code-pill:hover{background:#ffedd5}
+.code-pill:active{transform:scale(.97)}
+.sticky-cd{position:sticky;top:0;z-index:40;background:rgba(28,25,23,.80);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.sticky-cd-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sticky-cd-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:16.5px;font-weight:700}
+.cd-digits{display:inline-flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums}
+.cd-box{display:inline-block;background:#dc2626;color:#fff;font-weight:800;font-size:18px;line-height:1;padding:6px 8px;border-radius:5px;min-width:34px;text-align:center}
+.cd-unit{font-size:14.5px;color:#e7e5e4;margin-right:4px;font-weight:600}
+.sticky-cd-btn{background:linear-gradient(135deg,var(--gold2),#f97316);color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:8px 18px;border-radius:8px;white-space:nowrap}
+@media(max-width:640px){.sticky-cd{padding:8px 0}.sticky-cd-left{font-size:14px;gap:6px}.cd-box{font-size:15px;padding:5px 6px;min-width:28px}.cd-unit{font-size:13px}.sticky-cd-btn{font-size:13.5px;padding:7px 12px}}
 .yes h3{color:var(--ok)} .nope h3{color:var(--no)}
 .about{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 4px 18px rgba(28,25,23,.04)}
 .cmp-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 18px rgba(28,25,23,.04);margin-top:16px}
@@ -147,6 +159,9 @@ footer a{color:inherit}
 .deliver-bar b{display:block;font-size:17px;color:var(--gold);margin-bottom:2px}
 .deliver-bar span{font-size:14px;color:var(--mute);display:block}
 .m-br{display:none}
+.vstack-grid{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center}
+.vstack-card{background:#fafaf9;border:1px solid var(--line);border-radius:12px;padding:16px;height:100%}
+.vstack-plus{text-align:center;font-size:20px;font-weight:800;color:var(--gold2);line-height:1}
 @media(max-width:640px){
   .m-br{display:inline}
   h1{font-size:clamp(24px,6.5vw,30px);line-height:1.4}
@@ -159,7 +174,7 @@ footer a{color:inherit}
   .flow span{font-size:13.5px;line-height:1.5}
   .band div:nth-child(2),.proof .pband div:nth-child(2),.deliver-bar div:nth-child(2){border-right:none}
   .band div:nth-child(-n+2),.proof .pband div:nth-child(-n+2),.deliver-bar div:nth-child(-n+2){border-bottom:1px solid var(--line)}
-  .groups,.two,.arch,.screens,.pain,.proof .top-posts,.cmp-situations{grid-template-columns:1fr}
+.groups,.two,.arch,.screens,.pain,.proof .top-posts,.cmp-situations,.vstack-grid{grid-template-columns:1fr}
   .cards-strip,.proof .pshots{grid-template-columns:1fr 1fr}
   .cards-strip-3{grid-template-columns:repeat(3,1fr);gap:8px}
   .deliver-bar{padding:12px 10px;gap:6px}
@@ -189,19 +204,39 @@ footer a{color:inherit}
 
 <div class="bar"><div class="wrap" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><img src="img/logo.png" alt="One-Person System" style="width:32px;height:32px;border-radius:8px;display:block"><span>One-Person System ｜ AI 內容生成引擎 <span class="bar-en" style="color:var(--mute);font-weight:600;font-size:15px">AI Content Engine</span></span></div></div>
 
+<div class="sticky-cd" id="sticky-countdown" data-deadline="2026-12-26T23:59:59+08:00">
+  <div class="wrap sticky-cd-inner">
+    <div class="sticky-cd-left">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fca5a5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/><path d="M12 2v3"/></svg>
+      <span>聖誕超早鳥優惠倒數</span>
+      <span class="cd-digits" id="cd-digits">
+        <span class="cd-box" data-unit="d">--</span><span class="cd-unit">天</span>
+        <span class="cd-box" data-unit="h">--</span><span class="cd-unit">時</span>
+        <span class="cd-box" data-unit="m">--</span><span class="cd-unit">分</span>
+        <span class="cd-box" data-unit="s">--</span><span class="cd-unit">秒</span>
+      </span>
+    </div>
+    <span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <span style="font-size:13.5px;color:#e7e5e4">折扣碼 <span class="code-pill" style="padding:2px 8px;font-size:13.5px">dis100</span></span>
+      <a class="sticky-cd-btn cta-link" href="https://portaly.cc/one-person-system/product/BOj45aiJirgLYd06efd5">搶聖誕超早鳥特價</a>
+    </span>
+  </div>
+</div>
+
 <div class="wrap">
   <div class="hero">
-    <span class="pill">上線週超早鳥特價中</span>
+    <span class="pill">聖誕超早鳥特價中</span>
     <h1>免 AI 訂閱，不露臉，<br>也能<em>每天系統發文</em>，<br class="m-br">經營自媒體</h1>
     <p class="lead">這不是課程、不是提示詞包，也不是代發服務，而是一套安裝在你電腦裡的小型圖文生產系統。買斷一次，雙擊啟動。</p>
-    <a class="btn cta-link" href="#">搶上線週超早鳥特價</a>
+    <a class="btn cta-link" href="https://portaly.cc/one-person-system/product/BOj45aiJirgLYd06efd5">搶聖誕超早鳥特價</a>
+    <div style="margin-top:12px;font-size:15.5px;color:var(--mute)">結帳輸入折扣碼 <span class="code-pill">dis100</span>（點擊複製）</div>
     <div class="fine">價格與截止時間以商品頁為準　|　Mac／Windows 都能用　|　首次使用需自行領取免費 Gemini 金鑰（附圖解）</div>
   </div>
 
   <h2 style="text-align:center;color:var(--gold2);margin:28px 0 14px">每次發文，都走同一套流程</h2>
   <div class="deliver-bar" style="margin-top:0">
     <div><b>1 個題目 →</b><span>挑中想寫的來源</span></div>
-    <div><b>1 份長文母稿</b><span>完整觀點與步驟</span></div>
+    <div><b>5 組標題選項</b><span>依痛點與切角產出</span></div>
     <div><b>1 組輪播圖卡</b><span>1080×1350 直接發</span></div>
     <div><b>Threads＋IG 文案</b><span>兩平台一次產齊</span></div>
   </div>
@@ -265,7 +300,7 @@ Dan Koe 的做法是：先把文字母稿寫出來，影片與圖卡都只是後
   <h2><small>HOW IT WORKS</small>實際操作：每天四步，你只做判斷</h2>
   <div class="flow">
     <div><i>1</i><b>每天按一下</b><span>搜集你指定的 YouTube 頻道、部落格／電子報與關鍵字，列成選題板。</span></div>
-    <div><i>2</i><b>挑一個題目</b><span>產出長文母稿、標題選項、Threads 與 IG 文案，加 1080×1350 輪播圖卡。</span></div>
+    <div><i>2</i><b>挑一個題目</b><span>產出 5 組標題選項、Threads 與 IG 文案，加 1080×1350 輪播圖卡。</span></div>
     <div><i>3</i><b>你審核</b><span>內建機械檢查：禁用詞、格式、字數。退件原因會被記下。</span></div>
     <div><i>4</i><b>複製貼上發文</b><span>實際發布由你自己按下，內容由你決定。</span></div>
   </div>
@@ -283,11 +318,11 @@ Dan Koe 的做法是：先把文字母稿寫出來，影片與圖卡都只是後
 
 <section><div class="wrap">
   <h2><small>SYSTEM ARCHITECTURE</small>為什麼不用訂閱 AI，也能寫出像真人的文章？</h2>
-  <p class="mute">這不是把提示詞包成按鈕，而是把「找題目、寫得像你、防出錯」拆成三層機制：</p>
+  <p class="mute">這不是把提示詞包成按鈕，而是把「找題目、寫得像你、格式把關」拆成三層機制：</p>
   <div class="arch">
     <div><img src="img/layer-1.jpg" alt="高訊號來源雷達" loading="lazy"><small>LAYER 01</small><b>高訊號來源雷達</b><span>只抓你指定的 YouTube 頻道、RSS 與領域關鍵字，先依結構與熱度排序，不再從空白頁發呆。</span></div>
-    <div><img src="img/layer-2.jpg" alt="語氣與退件記憶庫" loading="lazy"><small>LAYER 02</small><b>語氣與退件記憶庫</b><span>載入你的真實背景與寫作習慣；每次不滿意退件的原因都會記進規則庫，下次寫稿自動避開。</span></div>
-    <div><img src="img/layer-3.jpg" alt="機械防呆與查證檢查" loading="lazy"><small>LAYER 03</small><b>機械防呆與查證檢查</b><span>出稿前自動檢查禁用詞與段落字數，並保存來源查證備註，供你發布前核對，守住真人感與內容底線。</span></div>
+    <div><img src="img/layer-2.jpg" alt="語氣與退件記憶庫" loading="lazy"><small>LAYER 02</small><b>語氣與退件記憶庫</b><span>載入你的真實背景與寫作習慣；每次不滿意退件的原因都會記進規則庫，供後續寫稿參考。</span></div>
+    <div><img src="img/layer-3.jpg" alt="機械防呆與來源核對提示" loading="lazy"><small>LAYER 03</small><b>機械防呆與來源核對提示</b><span>出稿前進行禁用詞與字數區間檢查，並保存來源查證備註，供你發布前人工核對，守住真人感與內容底線。</span></div>
   </div>
 </div></section>
 
@@ -399,7 +434,7 @@ Dan Koe 的做法是：先把文字母稿寫出來，影片與圖卡都只是後
   </div>
 
   <div class="pband">
-    <div><b>22 則</b><span>近 3 週產出並發布</span></div>
+    <div><b>22 則</b><span>至 2026/12/15 約 3 週</span></div>
     <div><b>約 7.8 萬</b><span>貼文總瀏覽</span></div>
     <div><b>約 1,550</b><span>單則瀏覽中位數</span></div>
     <div><b>約 1.8 萬</b><span>單則最高</span></div>
@@ -407,23 +442,46 @@ Dan Koe 的做法是：先把文字母稿寫出來，影片與圖卡都只是後
   <p class="pnote">資料來源：Threads 洞察報告，2026/12/15 截圖。統計範圍是截圖內用這套流程前身發的 22 則，全部計入。最低一則 172 瀏覽，最高約 1.8 萬。</p>
 
   <div class="today">
-    <h3>今天一天：系統產出 5 則，幾乎沒改就發</h3>
-    <p>5 則貼文發出後 3 到 9 小時：<b>2,120 瀏覽、31 個讚、25 次分享</b>。</p>
-    <p style="font-size:14px">數字還在增加。</p>
+    <h3>2026/12/15 當日紀錄：系統產出 5 則，幾乎沒改就發</h3>
+    <p>當日 5 則貼文發出後 3 到 9 小時：<b>2,120 瀏覽、31 個讚、25 次分享</b>。</p>
   </div>
 
   <div class="pshots">
     <figure><img src="img/proof/insights-1.jpg" alt="Threads 洞察報告截圖 1" loading="lazy"><figcaption>洞察報告 1</figcaption></figure>
     <figure><img src="img/proof/insights-2.jpg" alt="Threads 洞察報告截圖 2" loading="lazy"><figcaption>洞察報告 2</figcaption></figure>
     <figure><img src="img/proof/insights-3.jpg" alt="Threads 洞察報告截圖 3" loading="lazy"><figcaption>洞察報告 3</figcaption></figure>
-    <figure><img src="img/proof/insights-today.jpg" alt="Threads 洞察報告今日 5 則" loading="lazy"><figcaption>今天 5 則</figcaption></figure>
+    <figure><img src="img/proof/insights-today.jpg" alt="Threads 洞察報告 2026/12/15 5 則" loading="lazy"><figcaption>2026/12/15 當日 5 則</figcaption></figure>
   </div>
-  <p class="pnote">這些數字證明系統能穩定產出可發布的內容。貼文的流量會依你的帳號與選題而不同，不在承諾範圍內。帳號實績可於 Threads 搜尋 <b>@allenchiu0903</b>。</p>
+  <p class="pnote">這是作者使用系統前身進行產出、人工審核與發布的歷史紀錄，提供工作流程的實踐參考，不是正式交付版的流量保證。帳號實績可於 Threads 搜尋 <b>@allenchiu0903</b>。</p>
 
   <div style="text-align:center;margin-top:32px">
-    <a class="btn cta-link" href="#">搶上線週超早鳥特價</a>
+    <a class="btn cta-link" href="https://portaly.cc/one-person-system/product/BOj45aiJirgLYd06efd5">搶聖誕超早鳥特價</a>
     <div class="fine">結帳輸入折扣碼 <span class="code-pill">dis100</span>　|　Mac／Windows 都能用</div>
   </div>
+</div></section>
+
+<section id="ai-routes"><div class="wrap">
+  <h2><small>FLEXIBLE AI</small>三種 AI 串接方式，不被單一平台綁死</h2>
+  <p class="mute">新手只要用免費 Gemini 就能跑；如果之後想換模型，也不用重買軟體。</p>
+  <div class="arch">
+    <div>
+      <h3>路線 1<br>免費 Google Gemini</h3>
+      <p><b>新手預設路線：</b>領取免費 Google Gemini 金鑰就能開跑，附 3 張圖解，不用先訂閱付費 AI。</p>
+    </div>
+    <div>
+      <h3>路線 2<br>自備各家 API 金鑰</h3>
+      <p><b>自由切換模型：</b>設定頁可直接改填 <strong>ChatGPT（OpenAI）、Gemini、DeepSeek、OpenRouter</strong> 等模型金鑰，依需求或預算隨時切換。</p>
+    </div>
+    <div>
+      <h3>路線 3<br>串接本機 AI 工具</h3>
+      <p><b>沿用既有訂閱：</b>電腦裡若已登入 <strong>Claude Code</strong> 或 <strong>ChatGPT Codex</strong> 等本機工具，也能直接呼叫使用，不用再辦 API 金鑰。</p>
+    </div>
+  </div>
+  <ul class="fine" style="margin:10px 0 0;padding-left:18px;line-height:1.75">
+    <li>Gemini 免費額度依 Google 當下政策調整，不保證永久免費。</li>
+    <li>教學影片與 7 天啟動排錯以預設 Gemini 路線為主。</li>
+    <li>程式內另支援 DeepSeek、OpenRouter（可串接 Claude 等多模型）與 OpenCode，供有經驗者自由切換。</li>
+  </ul>
 </div></section>
 
 <section><div class="wrap">
@@ -439,15 +497,15 @@ Dan Koe 的做法是：先把文字母稿寫出來，影片與圖卡都只是後
     <div class="g">
       <h3>產文與圖卡</h3>
       <ul>
-        <li><b>免訂閱 AI：</b>內建免費 Google Gemini 路線，不用月費也能跑。</li>
-        <li><b>一次產出：</b>長文母稿、標題選項、Threads 與 IG 文案，加 1080×1350 輪播圖卡。</li>
+        <li><b>免訂閱 AI：</b>預設內建免費 Google Gemini 路線，同時支援三種 AI 串接方式自由切換。</li>
+        <li><b>一次產出：</b>5 組標題選項、Threads 與 IG 文案，加 1080×1350 輪播圖卡。</li>
       </ul>
     </div>
     <div class="g">
       <h3>審核、記憶與復盤</h3>
       <ul>
         <li><b>審核與待發清單：</b>一個畫面管理草稿審核與待發清單，內容對不對由你把關。</li>
-        <li><b>記住你不要什麼：</b>退件原因會被記下，下次寫稿自動避開。</li>
+        <li><b>記住你不要什麼：</b>退件原因會被記進規則庫，供後續寫稿參考。</li>
         <li><b>手動發文記錄與復盤表：</b>成效分頁可手動登記每篇觀看、互動與分享數，方便定期復盤哪種標題與題材最有效。</li>
       </ul>
     </div>
@@ -480,6 +538,85 @@ Dan Koe 的做法是：先把文字母稿寫出來，影片與圖卡都只是後
       <button class="carousel-btn carousel-next" type="button" aria-label="下一張">›</button>
       <div class="carousel-dots"></div>
     </div>
+  </div>
+</div></section>
+
+<section id="value-stack"><div class="wrap">
+  <div class="sample-box" style="margin:0 0 18px">
+    <h2 style="margin:0 0 6px"><small>VALUE STACK</small>你買到的不是單一工具，而是三種產品的整合</h2>
+    <p class="mute" style="margin:0 0 16px;font-size:15px">不用分別買收集工具、排版軟體與教學課，一套整合帶回家：</p>
+    <div class="vstack-grid">
+      <div class="vstack-card">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a2 2 0 0 1 2 2V14"/></svg>
+          <span style="font-weight:800;font-size:16px;color:var(--ink)">AI 自動化工作流</span>
+        </div>
+        <div class="mute" style="font-size:14.5px;line-height:1.65">來源蒐集、選題評分、文案與 1080×1350 輪播圖卡生成、人工審核把關</div>
+      </div>
+      <div class="vstack-plus">＋</div>
+      <div class="vstack-card">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M12 5v13"/></svg>
+          <span style="font-weight:800;font-size:16px;color:var(--ink)">個人化內容管理</span>
+        </div>
+        <div class="mute" style="font-size:14.5px;line-height:1.65">個人寫作規則庫、退件原因記憶、待發清單與手動成效復盤表</div>
+      </div>
+      <div class="vstack-plus">＋</div>
+      <div class="vstack-card">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-3v10l-6-3Z"/></svg>
+          <span style="font-weight:800;font-size:16px;color:var(--ink)">操作教學與導入</span>
+        </div>
+        <div class="mute" style="font-size:14.5px;line-height:1.65">3 張免費金鑰圖解、2 支實作教學影片、Mac／Windows 雙擊啟動</div>
+      </div>
+    </div>
+    <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <b style="font-size:17px;color:var(--ink)">AI 內容生成引擎（三合一完整交付）</b>
+      <span style="font-size:22px;font-weight:900;color:#15803d">NT$1,980 <span class="fine" style="font-weight:600">聖誕超早鳥價・一次買斷</span></span>
+    </div>
+  </div>
+  <div class="sample-box" id="cost-compare" style="margin:0">
+    <h2 style="margin:0 0 6px"><small>COST COMPARISON</small>第一年軟體費用比較</h2>
+    <p class="mute" style="margin:0 0 18px;font-size:15px">同類型海外雲端內容工作流工具多採月費制；本系統安裝在自己電腦、自選 AI，一次買斷。</p>
+    <div style="display:grid;gap:14px">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:16px;margin-bottom:6px">
+          <span>AI 內容生成引擎 <span class="fine" style="font-weight:600;margin-left:6px">聖誕超早鳥價・一次買斷</span></span>
+          <span style="color:#15803d">NT$1,980</span>
+        </div>
+        <div style="height:18px;background:#f5f5f4;border-radius:9px;overflow:hidden;border:1px solid var(--line)">
+          <div style="width:5.8%;min-width:24px;height:100%;background:#16a34a;border-radius:8px"></div>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:15.5px;margin-bottom:6px">
+          <span>海外同類雲端工具（入門月費） <span class="fine" style="font-weight:400;margin-left:6px">每月約 NT$768</span></span>
+          <span style="color:var(--mute)">NT$9,216</span>
+        </div>
+        <div style="height:18px;background:#f5f5f4;border-radius:9px;overflow:hidden;border:1px solid var(--line)">
+          <div style="width:27%;height:100%;background:#a8a29e;border-radius:8px"></div>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:15.5px;margin-bottom:6px">
+          <span>海外同類雲端工具（進階月費） <span class="fine" style="font-weight:400;margin-left:6px">每月約 NT$928</span></span>
+          <span style="color:var(--mute)">NT$11,136</span>
+        </div>
+        <div style="height:18px;background:#f5f5f4;border-radius:9px;overflow:hidden;border:1px solid var(--line)">
+          <div style="width:32.6%;height:100%;background:#a8a29e;border-radius:8px"></div>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:15.5px;margin-bottom:6px">
+          <span>海外同類雲端工具（團隊月費） <span class="fine" style="font-weight:400;margin-left:6px">每月約 NT$2,848</span></span>
+          <span style="color:var(--mute)">NT$34,176</span>
+        </div>
+        <div style="height:18px;background:#f5f5f4;border-radius:9px;overflow:hidden;border:1px solid var(--line)">
+          <div style="width:100%;height:100%;background:#a8a29e;border-radius:8px"></div>
+        </div>
+      </div>
+    </div>
+    <div class="fine" style="margin-top:14px">※ 新台幣估算（以 US$1＝NT$32 換算），未計入額外 API 費用、稅金及點數加購；海外高階團隊方案另包含短影音與真人導入等額外服務。</div>
   </div>
 </div></section>
 
@@ -527,20 +664,21 @@ Dan Koe 的做法是：先把文字母稿寫出來，影片與圖卡都只是後
 <section><div class="wrap">
   <h2><small>BEFORE YOU BUY</small>購買前請注意</h2>
   <ul class="mute">
-    <li>需要一台 Mac 或 Windows 電腦（已安裝 Google Chrome），和一個 Google 帳號（用來領免費 Gemini 金鑰，圖解會帶你做）。</li>
-    <li>預設用 Gemini 免費路線，額度以 Google 當下公告為準。我實測的是每天 500 次、每分鐘 15 次（2026/12/15），Google 之後可能調整。</li>
-    <li>未來規劃加入自動排程、數據檢視與更多教學影片，屬於規劃中，不保證時程，不包含在這次交付內容。</li>
-    <li>更新會放在同一個下載連結，重新下載即可。</li>
-    <li>這是數位商品（軟體、提示詞包與教學影片）。取得下載連結後，恕不退費。</li>
-    <li>購買後 7 天內，如果遇到「雙擊啟動失敗」或「Gemini 金鑰連線錯誤」，請把錯誤文字與截圖私訊給我，我協助排錯。</li>
+    <li>需要一台 Mac 或 Windows 電腦（已安裝 Google Chrome）。<b>手機可瀏覽本頁，但不能直接在手機上執行這套本機軟體。</b></li>
+    <li>預設走 Gemini API 路線（需自行用 Google 帳號領取金鑰，附圖解）；免費資格與額度以 Google 當下公告為準。我於 2026/12/15 個別實測為每天 500 次、每分鐘 15 次，非所有帳號固定額度。</li>
+    <li>生成內容時會將你填入的素材與品牌規則傳送給所選 AI 服務處理，請勿輸入機密或敏感資訊。</li>
+    <li>本商品為 AI 內容生成引擎 v1.7，不包含後續自媒體課程、精華影片剪輯、自動發布、自動社群數據抓取或終身免費升級。</li>
+    <li>更新會放在同一個下載連結（限本版維護修正，不含後續高階版本）。</li>
+    <li>這是數位商品（軟體、安裝圖解與操作教學）。取得下載連結後，恕不退費。</li>
+    <li>購買後 7 天內，如果遇到「雙擊啟動失敗」或「預設 Gemini 金鑰連線錯誤」，請把錯誤文字與截圖（請遮蔽 API 金鑰）私訊給我，我協助排錯（其他進階金鑰或本機 AI 工具串接供有經驗者自行切換，不含個別環境排錯）。</li>
     <li>不包含 1 對 1 遠端代裝與客製修改。</li>
   </ul>
 </div></section>
 
 <div class="cta"><div class="wrap">
-  <h2>上線週超早鳥特價中</h2>
+  <h2>聖誕超早鳥特價中</h2>
   <p class="mute">價格與截止時間以商品頁為準。結帳時勾選「折扣碼」，輸入 <span class="code-pill">dis100</span>。</p>
-  <a class="btn cta-link" href="#">前往商品頁結帳</a>
+  <a class="btn cta-link" href="https://portaly.cc/one-person-system/product/BOj45aiJirgLYd06efd5">前往商品頁結帳</a>
   <div class="fine">付款、折扣碼與下載交付都在 Portaly 商品頁完成。</div>
 </div></div>
 
@@ -617,6 +755,70 @@ Dan Koe 的做法是：先把文字母稿寫出來，影片與圖卡都只是後
     window.addEventListener("resize", function () { buildDots(); go(Math.min(idx, maxIdx())); });
     buildDots();
   });
+  document.querySelectorAll(".code-pill").forEach(function (pill) {
+    var code = (pill.textContent || "").trim();
+    pill.setAttribute("title", "點擊複製折扣碼");
+    pill.setAttribute("role", "button");
+    pill.setAttribute("tabindex", "0");
+    function doCopy() {
+      function done() {
+        pill.textContent = "已複製 " + code + " ✓";
+        clearTimeout(pill._t);
+        pill._t = setTimeout(function () { pill.textContent = code; }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done).catch(function () {
+          var ta = document.createElement("textarea");
+          ta.value = code;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        });
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = code;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      }
+    }
+    pill.addEventListener("click", doCopy);
+    pill.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); doCopy(); }
+    });
+  });
+  var cdBar = document.getElementById("sticky-countdown");
+  if (cdBar) {
+    var cdTarget = new Date(cdBar.getAttribute("data-deadline")).getTime();
+    var cdDigits = document.getElementById("cd-digits");
+    function pad2(n) { return n < 10 ? "0" + n : String(n); }
+    function tickCd() {
+      var diff = cdTarget - Date.now();
+      if (isNaN(cdTarget) || diff <= 0) {
+        if (cdDigits) cdDigits.textContent = "聖誕超早鳥優惠已結束";
+        return;
+      }
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor((diff % 86400000) / 3600000);
+      var m = Math.floor((diff % 3600000) / 60000);
+      var s = Math.floor((diff % 60000) / 1000);
+      var map = { d: pad2(d), h: pad2(h), m: pad2(m), s: pad2(s) };
+      ["d", "h", "m", "s"].forEach(function (k) {
+        var el = cdBar.querySelector('[data-unit="' + k + '"]');
+        if (el) el.textContent = map[k];
+      });
+    }
+    tickCd();
+    setInterval(tickCd, 1000);
+  }
 })();
 </script>
 </body>
